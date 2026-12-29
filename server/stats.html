@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Visitors | Sister Sips Coffee Co.</title>
+  <link rel="icon" href="/icons/latte.svg" type="image/svg+xml">
+  <link rel="icon" href="/icons/latte-48.png" sizes="48x48" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/latte-180.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@0;1&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .wrap { max-width: 52rem; padding-block: clamp(2rem, 6vw, 4rem); }
+    .now { display: flex; align-items: center; gap: .75rem; margin-top: 1.75rem; font: 400 1.6rem/1.3 var(--serif); }
+    .now::before { content: ""; flex: none; align-self: flex-start; margin-top: .65rem; width: .75rem; height: .75rem; border-radius: 50%; border: 2px solid var(--burgundy-soft); }
+    .now.is-on::before { border-color: #2f7d4f; background: #2f7d4f; }
+    .totals { display: grid; grid-template-columns: repeat(3, 1fr); margin-block: 1.75rem 3rem; border-block: 1px solid var(--line); }
+    .totals div { margin: 0; display: flex; flex-direction: column-reverse; padding: 1rem 0; }
+    .totals div + div { padding-left: 1.25rem; border-left: 1px solid var(--line); }
+    .totals dd { font: 400 2.2rem/1.1 var(--display); font-variant-numeric: lining-nums; }
+    .visits li { display: grid; grid-template-columns: 1fr auto; gap: .1rem 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+    .visits b { font-weight: 600; }
+    .visits .wide { grid-column: 1 / -1; }
+    .visits .live { color: #23683f; font-weight: 600; }
+    .notes { display: grid; gap: 1rem; max-width: 40rem; margin-top: 2.5rem; justify-items: start; }
+    code { padding: .1rem .35rem; border-radius: 4px; background: var(--blush); font-size: .95em; overflow-wrap: anywhere; }
+    #trouble { margin-top: 1rem; color: var(--red); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1 style="font-size: clamp(2.4rem, 7vw, 3.5rem)">Visitors</h1>
+    <p class="now" id="now" role="status">Checking who’s here</p>
+    <p id="trouble" hidden>Couldn’t update. Trying again shortly.</p>
+    <dl class="totals">
+      <div><dt>Today</dt><dd id="today">0</dd></div>
+      <div><dt>Last 7 days</dt><dd id="week">0</dd></div>
+      <div><dt>All time</dt><dd id="total">0</dd></div>
+    </dl>
+    <h2 style="font-size: 2rem">Recent visits</h2>
+    <p id="none" hidden style="margin-top: 1rem">No visits yet. They’ll show up here as people open the site.</p>
+    <ul class="visits" id="visits"></ul>
+    <div class="notes">
+      <p>To know when one person opens the site, send them a link with a name at the end, like <code id="example"></code>. Their visit will show that name. Without it, you can’t tell who a visitor is.</p>
+      <p>“Stayed” counts only the time the page was on their screen. Places are a guess from the internet connection and can be a town or two off, or further on mobile data. Single visits are deleted after 90 days.</p>
+      <p id="device-note"></p>
+      <button class="link" id="device"></button>
+    </div>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    $("example").textContent = `${location.origin}/?from=owner`;
+
+    const el = (tag, text, className) => {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    };
+    const clock = (ms) => new Date(ms).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+    const dayName = (ms) => {
+      const midnight = new Date().setHours(0, 0, 0, 0);
+      return ms >= midnight ? "today"
+        : ms >= new Date(midnight - 1).setHours(0, 0, 0, 0) ? "yesterday"
+        : new Date(ms).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+    };
+    const stayed = (ms) => {
+      const seconds = Math.round(ms / 1000);
+      const [h, m, s] = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60];
+      return h ? `${h} hr ${m} min` : m ? `${m} min ${s} sec` : `${s} sec`;
+    };
+    // "Left" when the page told us it closed; otherwise the last time we heard from it.
+    const ending = (v) => {
+      if (v.here) return "still open";
+      const day = dayName(v.seen) === dayName(v.start) ? "" : ` ${dayName(v.seen)}`;
+      return `${v.closed ? "left" : "last seen"}${day} at ${clock(v.seen)}`;
+    };
+
+    async function update() {
+      if (document.hidden) return;
+      try {
+        const response = await fetch("/api/stats");
+        if (!response.ok) throw new Error(response.status);
+        const data = await response.json();
+        $("now").textContent = data.now === 0 ? "Nobody is on the site right now"
+          : data.now === 1 ? "1 person is on the site right now"
+          : `${data.now} people are on the site right now`;
+        $("now").classList.toggle("is-on", data.now > 0);
+        for (const key of ["today", "week", "total"]) $(key).textContent = data[key].toLocaleString("en-US");
+        $("none").hidden = data.recent.length > 0;
+        $("visits").replaceChildren(...data.recent.map((v) => {
+          const row = document.createElement("li");
+          const title = el("b", v.label ? `“${v.label}” link` : v.place || "Unknown place");
+          const details = [v.label && v.place, v.device, v.source && `from ${v.source}`];
+          row.append(title, v.here ? el("span", "Here now", "live") : el("span", `Stayed ${stayed(v.active)}`),
+            el("span", details.filter(Boolean).join(", "), "wide"),
+            el("span", `Opened ${dayName(v.start)} at ${clock(v.start)}, ${ending(v)}`, "wide"));
+          return row;
+        }));
+        $("trouble").hidden = true;
+      } catch {
+        $("trouble").hidden = false;
+      }
+    }
+
+    // Your own visits would muddy the numbers, so this device is left out
+    // unless you ask for it.
+    const FLAG = "sister-sips-not-counted";
+    const CHOSEN = "sister-sips-count-me";
+    function showDevice() {
+      const skipped = Boolean(localStorage.getItem(FLAG));
+      $("device-note").textContent = skipped ? "Your own visits from this browser aren’t counted." : "Your own visits from this browser are counted.";
+      $("device").textContent = skipped ? "Count this browser too" : "Stop counting this browser";
+    }
+    if (!localStorage.getItem(CHOSEN)) localStorage.setItem(FLAG, "1");
+    $("device").addEventListener("click", () => {
+      if (localStorage.getItem(FLAG)) {
+        localStorage.removeItem(FLAG);
+        localStorage.setItem(CHOSEN, "1");
+      } else {
+        localStorage.setItem(FLAG, "1");
+        localStorage.removeItem(CHOSEN);
+      }
+      showDevice();
+    });
+    showDevice();
+
+    update();
+    setInterval(update, 10_000);
+    document.addEventListener("visibilitychange", update);
+  </script>
+</body>
+</html>

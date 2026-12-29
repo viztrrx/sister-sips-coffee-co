@@ -1,0 +1,20 @@
+// The Cloudflare Worker that serves this site. Publish with `npx wrangler deploy`.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sister-sips-coffee",
+  "main": "server/worker.js",
+  "compatibility_date": "2026-09-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  // The website itself. Only visit counting and /stats run any code.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/stats", "/stats/"]
+  },
+  // Where visits are stored.
+  "durable_objects": { "bindings": [{ "name": "VISITS", "class_name": "Visits" }] },
+  "migrations": [{ "tag": "visits-v1", "new_sqlite_classes": ["Visits"] }],
+  // Slows down password guessing and fake visits: 60 a minute per connection.
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "4107", "simple": { "limit": 60, "period": 60 } }]
+}

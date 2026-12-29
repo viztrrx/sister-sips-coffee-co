@@ -1,0 +1,8 @@
+node_modules/
+.wrangler/
+.DS_Store
+# Passwords and local settings never go in this public repository
+.dev.vars*
+.env*
+# Private notes, kept on this computer only
+NOTES.local.md

@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sister Sips Coffee Co. | Signature lattes in Lehigh Acres, FL</title>
+  <meta name="description" content="Handcrafted iced and hot lattes with homemade syrups and sauces in Lehigh Acres, Florida. See the menu and order for pickup or local delivery.">
+  <meta name="theme-color" content="#fef7f2">
+  <meta property="og:title" content="Sister Sips Coffee Co.">
+  <meta property="og:description" content="A little coffee, a lot of love. Signature lattes in Lehigh Acres, FL.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://2g5xmdu6hp.ucarecd.net/4a89f86e-8c0f-4b79-891c-8adc8a613622/-/preview/1200x1200/">
+  <link rel="icon" href="/icons/latte.svg" type="image/svg+xml">
+  <link rel="icon" href="/icons/latte-48.png" sizes="48x48" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/latte-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://2g5xmdu6hp.ucarecd.net">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@0;1&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "name": "Sister Sips Coffee Co.",
+    "description": "Handcrafted iced and hot lattes with homemade syrups and sauces.",
+    "servesCuisine": "Coffee",
+    "priceRange": "$",
+    "paymentAccepted": "Cash, Card, Apple Pay, Cash App",
+    "address": { "@type": "PostalAddress", "addressLocality": "Lehigh Acres", "addressRegion": "FL", "postalCode": "33971", "addressCountry": "US" },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "06:00", "closes": "16:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday", "Saturday"], "opens": "08:00", "closes": "15:00" }
+    ],
+    "sameAs": ["https://www.instagram.com/sistersipscoffee.co", "https://www.hotplate.com/sistersipscoffee.co"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the menu</a>
+
+  <header class="top">
+    <div class="wrap top__row">
+      <a class="logo" href="#home" aria-label="Sister Sips Coffee Co., back to top">
+        <img src="https://2g5xmdu6hp.ucarecd.net/3fca7222-11c4-414f-b733-d3ac7c028d80/-/crop/640x365/232,132/-/format/auto/" width="640" height="365" alt="">
+      </a>
+      <nav class="top__nav" aria-label="Main">
+        <a href="#menu">Menu</a>
+        <a class="wide-only" href="#craving">Help me choose</a>
+        <a class="wide-only" href="#about">About</a>
+        <a href="#visit">Hours</a>
+      </nav>
+      <button class="btn btn--small" id="bag-button" data-bag>Order<span class="count" id="bag-count" hidden></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero__copy">
+        <h1>A little coffee, <br>a lot of love.</h1>
+        <div class="hero__side">
+          <p>Signature lattes with homemade syrups and sauces, brewed with love by two sisters in Lehigh Acres, Florida.</p>
+          <div class="actions">
+            <a class="btn" href="#menu">Start your order</a>
+            <a class="link" data-order href="https://www.hotplate.com/sistersipscoffee.co" target="_blank" rel="noopener">Or pay online with Hotplate</a>
+          </div>
+        </div>
+      </div>
+      <ul class="lineup wrap" id="lineup" aria-label="Five favorites. Pick a cup to see what’s in it."></ul>
+    </section>
+
+    <div class="counter">
+      <ul class="wrap counter__row">
+        <li id="status" class="status">Monday to Thursday 6 AM to 4 PM, Friday and Saturday 8 AM to 3 PM</li>
+        <li>Pickup and local delivery</li>
+        <li id="next-up">Valentine’s menu arrives January 15</li>
+      </ul>
+    </div>
+
+    <section class="menu" id="menu">
+      <div class="wrap" id="main" tabindex="-1">
+        <div class="menu__head">
+          <h2>The menu</h2>
+          <p>Every latte comes in 16, 18 or 20 oz with whole, oat or almond milk. Decaf is available too. Tap a cup to choose yours and add it to your order.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Menus">
+          <button role="tab" id="tab-signature" aria-controls="panel-signature" aria-selected="true">Signature</button>
+          <button role="tab" id="tab-holiday" aria-controls="panel-holiday" aria-selected="false" tabindex="-1">Holiday</button>
+          <button role="tab" id="tab-valentines" aria-controls="panel-valentines" aria-selected="false" tabindex="-1">Valentine’s</button>
+          <button role="tab" id="tab-treats" aria-controls="panel-treats" aria-selected="false" tabindex="-1">Treats</button>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-signature" aria-labelledby="tab-signature">
+          <ul class="cups" id="grid-signature"></ul>
+          <p class="panel__note">Like it simple? Ask for a caramel vanilla iced latte, or <a data-message href="https://ig.me/m/sistersipscoffee.co" target="_blank" rel="noopener">message us</a> and we’ll make it just how you like it.</p>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-holiday" aria-labelledby="tab-holiday" hidden>
+          <p class="panel__note">Here for a limited time.</p>
+          <ul class="cups" id="grid-holiday"></ul>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-valentines" aria-labelledby="tab-valentines" hidden>
+          <div class="valentine">
+            <div class="valentine__intro">
+              <h3>Love is brewing</h3>
+              <p id="valentine-date">Arrives January 15. Pre-orders are welcome.</p>
+              <a class="btn btn--red" data-message href="https://ig.me/m/sistersipscoffee.co" target="_blank" rel="noopener">Message us to pre-order</a>
+            </div>
+            <div class="valentine__list" id="valentine-list"></div>
+          </div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-treats" aria-labelledby="tab-treats" hidden>
+          <div class="treats" id="treats"></div>
+          <p class="panel__note">Cocoa is by request for now. <a data-message href="https://ig.me/m/sistersipscoffee.co" target="_blank" rel="noopener">Message us on Instagram</a> to reserve yours.</p>
+        </div>
+
+        <noscript>
+          <p>See the full menu and order on <a href="https://www.hotplate.com/sistersipscoffee.co">Hotplate</a>.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="craving" id="craving">
+      <div class="wrap craving__row">
+        <fieldset class="craving__pick">
+          <legend><h2>Can’t decide? <br>I’m craving…</h2></legend>
+          <div class="moods" id="moods"></div>
+        </fieldset>
+        <div class="match" id="match" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="words" id="reviews" aria-labelledby="reviews-title">
+      <div class="wrap words__row">
+        <h2 id="reviews-title">What people are saying</h2>
+        <figure>
+          <blockquote id="review-featured"></blockquote>
+          <figcaption>A message from a customer</figcaption>
+        </figure>
+        <ul class="words__stickers" id="review-stickers"></ul>
+        <a class="link" href="https://www.instagram.com/stories/highlights/18100715795426001/" target="_blank" rel="noopener">See more reviews on Instagram</a>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="wrap about__row">
+        <div class="show" id="barista-show" role="group" aria-roledescription="slideshow" aria-label="Photos from your barista">
+          <div class="shield about__photo">
+            <div class="show__track" id="barista-photos">
+              <img loading="lazy" src="photos/barista-portrait.webp" width="494" height="660" alt="Mireldis Kiara, smiling in a white dress beside a bouquet of red roses">
+            </div>
+          </div>
+          <div class="show__bar" id="barista-bar" hidden>
+            <button class="show__play" id="barista-play"></button>
+            <div class="show__dots" id="barista-dots"></div>
+          </div>
+        </div>
+        <div class="about__copy">
+          <h2>Meet your barista</h2>
+          <p class="about__lead">Mireldis Kiara has loved coffee since childhood. Sister Sips is that love, turned into a small business.</p>
+          <p>The syrups and sauces are homemade. The toppings are real cookies, cereal and banana pudding. New flavors arrive with every season, and each cup is made fresh for the person drinking it.</p>
+          <p>Thank you for supporting a small, local shop. Tell us what we should make next.</p>
+          <a class="link link--light" href="https://www.instagram.com/sistersipscoffee.co" target="_blank" rel="noopener">Follow along on Instagram</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit" id="visit">
+      <div class="wrap visit__row">
+        <div class="visit__hours">
+          <h2>Hours</h2>
+          <p id="status-long" class="visit__status"></p>
+          <table>
+            <caption class="sr">Opening hours by day</caption>
+            <tbody id="hours">
+              <tr><th scope="row">Monday to Thursday</th><td>6 AM to 4 PM</td></tr>
+              <tr><th scope="row">Friday and Saturday</th><td>8 AM to 3 PM</td></tr>
+              <tr><th scope="row">Sunday</th><td>Closed</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="visit__info">
+          <h2>Getting your coffee</h2>
+          <dl>
+            <div>
+              <dt>Pickup</dt>
+              <dd>Build your order here, pick a time and send it to us on Instagram. We’re in Lehigh Acres, FL 33971, and you’ll get the pickup address once your order is confirmed.</dd>
+            </div>
+            <div>
+              <dt>Delivery</dt>
+              <dd>Local delivery is available, and the fee depends on where you are. Choose delivery in your order and we’ll reply with the fee.</dd>
+            </div>
+            <div>
+              <dt>Paying</dt>
+              <dd>We take cash, card, Apple Pay and Cash App. To pay online, <a data-order href="https://www.hotplate.com/sistersipscoffee.co" target="_blank" rel="noopener">order on Hotplate</a>.</dd>
+            </div>
+            <div>
+              <dt>Allergies and requests</dt>
+              <dd>Let us know about allergies, preferences or special requests when you order, and we’ll do our best.</dd>
+            </div>
+            <div>
+              <dt>Gift cards</dt>
+              <dd>$10, $25, $50, $100 or your own amount, <a data-order href="https://www.hotplate.com/sistersipscoffee.co" target="_blank" rel="noopener">on Hotplate</a>.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__row">
+      <p class="foot__sign">Your daily dose of happiness.</p>
+      <a class="btn btn--cream" href="#menu">Start your order</a>
+      <p class="foot__small">Sister Sips Coffee Co. <span>Lehigh Acres, Florida</span> <a href="https://www.instagram.com/sistersipscoffee.co" target="_blank" rel="noopener">@sistersipscoffee.co</a></p>
+      <p class="foot__small">We count visits by time, rough location and device. No cookies, no names.</p>
+    </div>
+  </footer>
+
+  <dialog class="sheet" id="sheet" aria-labelledby="sheet-name">
+    <form method="dialog" class="sheet__close"><button aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></form>
+    <div class="sheet__body" id="sheet-body"></div>
+  </dialog>
+
+  <dialog class="sheet bag" id="bag" aria-labelledby="bag-title">
+    <form method="dialog" class="sheet__close"><button aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></form>
+    <div class="sheet__body" id="bag-body">
+      <div class="bag__items">
+        <h2 id="bag-title">Your order</h2>
+        <div id="bag-empty">
+          <p>Nothing here yet. Pick a cup and it will show up here.</p>
+          <a class="btn" href="#menu" data-close-bag>See the menu</a>
+        </div>
+        <ul class="lines" id="bag-lines"></ul>
+        <div id="bag-sum">
+          <p class="bag__total">Estimated total <output id="bag-total"></output></p>
+          <p id="bag-fee" hidden>Plus a delivery fee, based on where you are.</p>
+          <a class="link" href="#menu" data-close-bag>Add something else</a>
+        </div>
+      </div>
+
+      <form class="sheet__form" id="bag-form" novalidate>
+        <fieldset>
+          <legend>How would you like it?</legend>
+          <div class="opts opts--2">
+            <label class="opt"><input type="radio" name="how" value="Pickup" checked><span>Pickup</span></label>
+            <label class="opt"><input type="radio" name="how" value="Delivery"><span>Delivery</span></label>
+          </div>
+        </fieldset>
+        <div class="field" id="place-field" hidden>
+          <label for="bag-place">Where should we deliver?</label>
+          <input id="bag-place" name="place" type="text" maxlength="120" autocomplete="street-address" aria-describedby="place-error">
+          <p class="error" id="place-error"></p>
+        </div>
+        <div class="fields">
+          <div class="field"><label for="bag-day">Day</label><select id="bag-day" name="day"></select></div>
+          <div class="field"><label for="bag-time">Time</label><select id="bag-time" name="time" aria-describedby="time-error"></select></div>
+          <p class="error" id="time-error"></p>
+        </div>
+        <fieldset>
+          <legend>How do you like your coffee?</legend>
+          <div class="opts opts--3">
+            <label class="opt"><input type="radio" name="taste" value="sweeter"><span>Sweeter</span></label>
+            <label class="opt"><input type="radio" name="taste" value="" checked><span>As it comes</span></label>
+            <label class="opt"><input type="radio" name="taste" value="stronger"><span>Stronger</span></label>
+          </div>
+        </fieldset>
+        <fieldset aria-describedby="pay-error">
+          <legend>How will you pay?</legend>
+          <div class="opts opts--2" id="bag-pay"></div>
+          <p class="error" id="pay-error"></p>
+        </fieldset>
+        <div class="field">
+          <label for="bag-notes">Allergies or requests <small>(optional)</small></label>
+          <textarea id="bag-notes" name="notes" rows="2" maxlength="200"></textarea>
+        </div>
+        <div class="sheet__total">
+          <button class="btn">Copy my order</button>
+          <p>Next, you’ll paste it into an Instagram message to us. Your order is placed once we reply to confirm.</p>
+          <a class="link" data-order href="https://www.hotplate.com/sistersipscoffee.co" target="_blank" rel="noopener">No Instagram? Order on Hotplate</a>
+        </div>
+      </form>
+
+      <div class="sheet__form" id="bag-send" hidden>
+        <h3 id="send-title" tabindex="-1"></h3>
+        <p id="send-help"></p>
+        <textarea id="bag-message" rows="4" readonly aria-label="Your order message"></textarea>
+        <p id="send-long" hidden>This is a long one. If Instagram cuts it off, send it in two messages.</p>
+        <div class="sheet__total">
+          <a class="btn" data-message href="https://ig.me/m/sistersipscoffee.co" target="_blank" rel="noopener">Open Instagram</a>
+          <div class="actions">
+            <button type="button" class="link" id="send-again">Copy again</button>
+            <button type="button" class="link" id="send-back">Change something</button>
+            <button type="button" class="link" id="send-clear">I’ve sent it, clear my order</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="menu.js"></script>
+  <script src="app.js"></script>
+  <script src="visits.js"></script>
+</body>
+</html>
