@@ -20,4 +20,5 @@ One-page site for a small coffee shop in Lehigh Acres, Florida. Plain HTML, CSS 
 ## Checking and publishing
 
 - `npm install`, then `npm run check` before every commit. `npm run dev` runs the site locally; add `--var STATS_PASSWORD:any-test-value` after `--` to open `/stats`.
-- `npm run deploy` publishes, and needs a Cloudflare login. If Cloudflare Workers Builds is connected to this repository, a push to `main` publishes by itself.
+- **A push to `main` goes live by itself** (Cloudflare Workers Builds). Work on a branch, and merge only when the person has said to publish. The build shows up as a check on the commit; confirm it passed, then look at the live site.
+- `npm run deploy` publishes by hand and needs a Cloudflare login, so it normally isn't available in a cloud session.

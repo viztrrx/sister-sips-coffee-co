@@ -25,15 +25,15 @@ These orders do not count against Hotplate's stock limits, so keep an eye on bot
 
 ## Publishing
 
-The site runs as its own Cloudflare Worker named `sister-sips-coffee`. To publish changes, run this from this folder:
+The site runs as its own Cloudflare Worker named `sister-sips-coffee`. Every change to the `main` branch goes live by itself within a few minutes. Cloudflare is connected to this repository for that (Workers & Pages, `sister-sips-coffee`, Settings, Builds). Other branches are not published.
+
+To publish from a computer instead, run this from this folder:
 
 ```bash
 npx wrangler deploy
 ```
 
-If it says you are not logged in, run `npx wrangler login` first. Only the `public` folder and the Worker are published.
-
-To publish without a computer, connect this repository in Cloudflare: Workers & Pages, `sister-sips-coffee`, Settings, Builds, Connect. After that, every change to `main` goes live by itself.
+If it says you are not logged in, run `npx wrangler login` first. Only the `public` folder and the Worker are published. Push the same change to `main` too, or the next automatic publish will undo it.
 
 ## Seeing your visitors
 
